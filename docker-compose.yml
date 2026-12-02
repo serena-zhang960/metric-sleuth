@@ -1,0 +1,44 @@
+# 本地开发环境：MySQL 8.4 + Redis 8
+# 启动：docker compose up -d    停止：docker compose down    清空数据重建：docker compose down -v
+name: metric-sleuth   # 固定项目名，不随文件夹名变化，避免改名后找不到数据卷
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      # 传给初始化脚本，用来创建两个账号
+      AGENT_RO_PASSWORD: ${AGENT_RO_PASSWORD}
+      APP_RW_PASSWORD: ${APP_RW_PASSWORD}
+    ports:
+      - "127.0.0.1:3306:3306"   # 只允许本机访问，局域网里的其他设备连不上
+    volumes:
+      - mysql-data:/var/lib/mysql                        # 命名卷：存数据库文件
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro   # 初始化脚本，ro 表示容器只读
+    healthcheck:
+      # 用 127.0.0.1 走 TCP：初始化期间的临时服务器不开网络，这样能等到真正可用才算健康
+      # $$ 表示把 $ 留给容器里的 shell 解析，密码不会出现在 docker compose config 的输出里
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes"]   # 开启 AOF 持久化
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  redis-data:

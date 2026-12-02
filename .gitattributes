@@ -1,0 +1,2 @@
+# 保证 shell 脚本始终用 Linux 换行符（LF），否则在容器里会执行失败
+*.sh text eol=lf
