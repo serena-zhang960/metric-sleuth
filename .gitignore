@@ -1,0 +1,21 @@
+# 虚拟环境
+.venv/
+
+# IDE 配置
+.idea/
+
+# 密钥：.env、.env.prod 等全部忽略；.env.example 只有变量名，需要提交
+.env*
+!.env.example
+
+# Python 缓存
+__pycache__/
+
+# 可重新生成的产物
+data/generated/
+evals/reports/
+logs/
+
+# Windows 系统文件
+Thumbs.db
+desktop.ini
