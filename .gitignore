@@ -19,3 +19,6 @@ logs/
 # Windows 系统文件
 Thumbs.db
 desktop.ini
+
+# 个人迭代计划（只保留在本地）
+docs/ROADMAP.md
