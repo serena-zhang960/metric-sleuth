@@ -1,5 +1,25 @@
 [project]
 name = "metric-sleuth"
 version = "0.1.0"
+description = "电商经营归因分析 Agent"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "faker>=40.69.0",
+    "numpy>=2.5.5",
+    "pydantic-settings>=2.16.4",
+    "pymysql>=1.2.4",
+    "pyyaml>=6.0.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
