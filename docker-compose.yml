@@ -7,9 +7,10 @@ services:
     image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      # 传给初始化脚本，用来创建两个账号
+      # 传给初始化脚本，用来创建三个程序账号
       AGENT_RO_PASSWORD: ${AGENT_RO_PASSWORD}
       APP_RW_PASSWORD: ${APP_RW_PASSWORD}
+      SEED_RW_PASSWORD: ${SEED_RW_PASSWORD}
     ports:
       - "127.0.0.1:3306:3306"   # 只允许本机访问，局域网里的其他设备连不上
     volumes:
