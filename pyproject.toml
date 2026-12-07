@@ -5,7 +5,11 @@ description = "电商经营归因分析 Agent"
 requires-python = ">=3.12"
 dependencies = [
     "faker>=40.69.0",
+    "langchain-deepseek>=1.2.1",
+    "langchain-openai>=1.8.7",
+    "langgraph>=1.2.25",
     "numpy>=2.5.5",
+    "openai>=3.65.0",
     "pydantic-settings>=2.16.4",
     "pymysql>=1.2.4",
     "pyyaml>=6.0.4",
