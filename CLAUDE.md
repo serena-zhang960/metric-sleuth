@@ -21,10 +21,12 @@ MetricSleuth：电商经营归因分析 Agent。业务人员用中文提问，Ag
 ## 技术栈
 - Python 3.12，用 uv 管理依赖：装包用 `uv add`，运行用 `uv run`，不要用 pip。
 - FastAPI、SQLAlchemy 2.0（异步）+ Alembic、MySQL 8.4、Redis + arq
-- 大模型：通义千问 / DeepSeek（OpenAI 兼容 SDK）
+- 大模型：DeepSeek / 通义千问，通过 LangChain 调用（DeepSeek 用 langchain-deepseek 的 `ChatDeepSeek`，
+  千问用 langchain-openai 的 `ChatOpenAI` 加 `base_url`）；用哪家由 `.env` 的 `LLM_PROVIDER` 决定
 - sqlglot（SQL 校验）、Chroma（向量检索）、pandas、Streamlit
 - 全部服务用 Docker Compose 运行
-- Agent 循环先手写，不用框架；后期再用 LangGraph 重构做对比
+- Agent 用 LangGraph 实现。迭代 3 先花一两天手写一个最小的 Agent 循环作为学习练习，弄懂原理，
+  再用 LangGraph 写正式版（原迭代 9 的"LangGraph 重构"已取消，提前到迭代 3）
 
 ## 目录约定
 - `data/generated/`：脚本生成的模拟数据（不提交）
