@@ -36,6 +36,7 @@ class AgentSettings(MySQLSettings):
     agent_ro_user: str = "agent_ro"
     agent_ro_password: SecretStr
     agent_ro_database: str = "shop"
+    agent_query_timeout_ms: int = 5000  # 单条查询最长执行时间，超时由 MySQL 中止
 
 
 class AppSettings(MySQLSettings):
